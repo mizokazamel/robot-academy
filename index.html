@@ -77,11 +77,16 @@ button{font-family:inherit}
 .drawgrid div.on{background:#ff2a2a;box-shadow:0 0 14px #ff2a2a}
 @media (min-width:900px) and (min-height:600px){ .card>*{zoom:1.12} }
 .card .blk{padding:7px 16px} .cw{padding:3px 0}
+.shot{max-width:92%;max-height:44vh;min-height:30vh;object-fit:contain;background:#fff;border-radius:12px}
+.shot.small{max-height:34vh;max-width:30%}
+.chips{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;max-width:820px}
+.chip{background:#fff;border:3px solid var(--grey);border-bottom-width:6px;border-radius:16px;padding:12px 20px;font-size:24px;font-weight:900}
 .locked-msg{position:fixed;left:50%;bottom:30px;transform:translateX(-50%);background:#333;color:#fff;padding:14px 24px;border-radius:14px;font-size:20px;font-weight:800;z-index:30}
 </style>
 </head>
 <body>
 <div id="app"></div>
+<script src="cases.js"></script>
 <script src="lessons.js"></script>
 <script src="app.js"></script>
 <script>if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');</script>

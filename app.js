@@ -59,12 +59,14 @@ function home(){
 /* ---------- lesson player ---------- */
 function play(n){
   const L=LESSONS[n]; let i=0, earned=0;
+  // preload every picture in this lesson so each step shows instantly (and gets cached for offline)
+  window._pre = L.steps.flatMap(st=>[...((st.html||'').matchAll(/src="([^"]+)"/g))].map(m=>{const im=new Image(); im.src=m[1]; return im;}));
   const wrap=document.createElement('div'); wrap.className='lesson'; document.body.appendChild(wrap);
   function render(){
     const st=L.steps[i], pct=Math.round(i/L.steps.length*100);
     let body='', canGo=true;
     if(st.type==='step'){
-      body=`${st.adult?'<div class="adult">👤 Grown-up step</div>':`<div class="badge-step">Step ${i+1}</div>`}<h1>${st.title}</h1>${st.html}<p>${st.text||''}</p>`;
+      body=`${st.adult?'<div class="adult">👤 Grown-up step</div>':`<div class="badge-step">${st.badge||'Step '+(i+1)}</div>`}${st.title?`<h1>${st.title}</h1>`:''}${st.html}<p>${st.text||''}</p>`;
     } else if(st.type==='quiz'){
       canGo=false;
       body=`<div class="badge-step">Quick check</div><h1>${st.q}</h1><div class="opts">${st.opts.map((o,k)=>`<div class="opt" data-k="${k}">${o}</div>`).join('')}</div><div class="fb" id="fb"></div>`;

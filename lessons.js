@@ -130,5 +130,91 @@ const LESSONS={
  {type:'step',title:'🏅 Coding stage complete!',html:`<div class="pic" style="font-size:100px">🏅</div>`,text:'Tomorrow: real lights and sensors from the big kit!'}
 ]}
 };
-const TITLES={7:['Smart lamp','💡'],8:['Lamp with a switch','🔘'],9:['Traffic lights','🚦'],10:['Plant alarm','🪴'],11:['Intruder alarm','🚨'],12:['Automatic gate','🚧'],13:['Speed-dial fan','🌀'],14:['Turning fan','🌬️'],15:['Car wipers','🌧️'],16:['Walking robot','🤖'],17:['Speed-dial car','🏎️'],18:['Line-following car','〰️'],19:['Wall-avoiding car','🧱'],20:['Mechanical shrimp','🦐'],21:['Your own invention','🏆']};
-for(let d=7;d<=21;d++) if(!LESSONS[d]) LESSONS[d]={title:TITLES[d][0],icon:TITLES[d][1],steps:null};
+/* ---------- Days 7–21: built from the official ELECFREAKS Nezha cases ---------- */
+const IMG=f=>`<img class="shot" src="${IMGBASE}${f}" alt="">`;
+const CHIPS=a=>`<div class="chips">${a.map(x=>`<span class="chip">${x}</span>`).join('')}</div>`;
+function makeCase(c, o){
+  const K=CASES[c], s=[];
+  s.push({type:'step',title:o.title+' '+o.icon,html:`<div class="pic">${IMG(K.intro[0])}</div>`,text:o.hello});
+  s.push({type:'step',title:'You need',html:CHIPS(o.need),text:'Find these in the box first.'});
+  K.build.forEach((f,i)=>s.push({type:'step',badge:'Build 🧱',title:i===0?'Let’s build!':'',html:`<div class="pic">${IMG(f)}</div>`,text:i===0?'Find the parts in the blue box. Then copy the picture.':''}));
+  s.push({type:'step',title:'Plug in the wires',html:`<div class="pic">${IMG(K.conn[0])}</div>`,text:o.wire});
+  s.push({type:'step',adult:!!o.adultExt,title:'Add the extensions',html:`<div class="pic">${K.ext.map(f=>`<img class="shot small" src="${IMGBASE}${f}" alt="">`).join('')}</div>`,text:'New project → Extensions → search '+o.ext.map(x=>`<b>${x}</b>`).join(' and ')+'.'});
+  s.push({type:'step',title:'Make this code',html:`<div class="pic">${IMG(K.code[0])}</div>`,text:o.codeTip||'Copy the blocks. Same colours, same order.'});
+  s.push(SENDSTEP);
+  s.push({type:'step',title:'Does it work? 🎉',html:`<div class="pic">${IMG(K.result[0])}</div>`,text:o.result});
+  if(o.quiz) s.push(Object.assign({type:'quiz'},o.quiz));
+  s.push({type:'step',title:'⭐ Challenge',html:`<div class="pic" style="font-size:80px">⭐</div>`,text:o.challenge});
+  return {title:o.short,icon:o.icon,steps:s};
+}
+const W=(...p)=>p.join(' · ');
+Object.assign(LESSONS,{
+ 7:makeCase('07',{short:'Smart lamp',title:'A smart lamp',icon:'💡',adultExt:true,ext:['PlanetX'],
+   hello:'A lamp that turns on by itself when it gets dark.',need:['micro:bit','Nezha board','yellow LED','1 wire','bricks'],
+   wire:'Yellow LED → port J1.',result:'Cover it with your hand. The lamp turns on!',
+   quiz:{q:'The room gets dark. The LED goes…',opts:['ON 💡','OFF'],ok:0},challenge:'Make the micro:bit show a moon when the lamp is on.'}),
+ 8:makeCase('04',{short:'Lamp with a switch',title:'Lamp with a switch',icon:'🔘',ext:['PlanetX'],
+   hello:'Press the switch, the lamp turns on. Press again, it turns off.',need:['micro:bit','Nezha board','crash sensor','yellow LED','2 wires','bricks'],
+   wire:W('Switch (crash sensor) → J1','Yellow LED → J2'),result:'Click the switch. On! Click again. Off!',
+   quiz:{q:'The crash sensor is a kind of…',opts:['Switch 🔘','Motor ⚙️'],ok:0},challenge:'Make it beep every time you press the switch.'}),
+ 9:makeCase('37',{short:'Traffic lights',title:'Traffic lights',icon:'🚦',ext:['PlanetX'],
+   hello:'Red, yellow, green — like a real street!',need:['micro:bit','Nezha board','red LED','yellow LED','green LED','3 wires','bricks'],
+   wire:W('Red → J1','Yellow → J2','Green → J3'),result:'Red… yellow… green… and again, forever.',
+   codeTip:'Pause 5000 = 5 seconds. Pause 2000 = 2 seconds.',
+   quiz:{q:'Pause 2000 waits for…',opts:['2 seconds','20 seconds'],ok:0},challenge:'Make the green light last longer: 8 seconds.'}),
+ 10:makeCase('02',{short:'Plant alarm',title:'Plant watering alarm',icon:'🪴',ext:['PlanetX'],
+   hello:'It tells you when your plant is thirsty.',need:['micro:bit','Nezha board','soil sensor','red LED','green LED','3 wires','bricks'],
+   wire:W('Soil sensor → J2','Red → J3','Green → J4'),result:'Dry soil → red light. Wet soil → green light. Try a cup of water!',
+   quiz:{q:'The red light is on. The plant needs…',opts:['Water 💧','Sleep 😴'],ok:0},challenge:'Make it play a sound when the soil is dry.'}),
+ 11:makeCase('09',{short:'Intruder alarm',title:'Intruder alarm',icon:'🚨',ext:['PlanetX'],
+   hello:'The sonar has eyes. It sees when someone comes close!',need:['micro:bit','Nezha board','sonar:bit','red LED','green LED','3 wires','bricks'],
+   wire:W('Sonar → J1','Red → J2','Green → J3'),result:'Walk up to it. Red light and alarm! Walk away. Green.',
+   quiz:{q:'The sonar measures…',opts:['How far things are 📏','How hot it is 🌡️'],ok:0},challenge:'Guard your room door with it tonight!'}),
+ 12:makeCase('03',{short:'Automatic gate',title:'Automatic gate',icon:'🚧',adultExt:true,ext:['PlanetX','nezha'],
+   hello:'Today things MOVE. A gate that opens when a car comes.',need:['micro:bit','Nezha board','servo (grey)','sonar:bit','1 wire','bricks'],
+   wire:W('Servo → S1','Sonar → J1'),result:'Put your hand near. The gate opens by itself!',
+   quiz:{q:'Which part moves the gate?',opts:['Servo ⚙️','LED 💡'],ok:0},challenge:'Make the gate wait longer before it closes.'}),
+ 13:makeCase('08',{short:'Speed-dial fan',title:'Speed-dial fan',icon:'🌀',ext:['PlanetX','nezha'],
+   hello:'Turn the knob. The fan goes slow… or FAST!',need:['micro:bit','Nezha board','motor (red)','knob (trimpot)','1 wire','bricks'],
+   wire:W('Knob → J1','Motor → M1'),result:'Turn the knob. Faster! Slower!',
+   quiz:{q:'The red motor plugs into a port that starts with…',opts:['M','J'],ok:0},challenge:'Show the speed as a number on the micro:bit.'}),
+ 14:makeCase('21',{short:'Turning fan',title:'Turning fan',icon:'🌬️',ext:['nezha'],
+   hello:'A fan that blows AND turns side to side.',need:['micro:bit','Nezha board','motor (red)','servo (grey)','bricks'],
+   wire:W('Servo → S1','Motor → M1'),result:'Press A: fan on. Press B: fan off.',
+   quiz:{q:'This fan uses how many moving parts?',opts:['2','5'],ok:0},challenge:'Make the fan turn on with a shake.'}),
+ 15:makeCase('47',{short:'Car wipers',title:'Car wipers',icon:'🌧️',ext:['nezha'],
+   hello:'Swish, swish! Wipers like on a car window.',need:['micro:bit','Nezha board','motor (red)','bricks'],
+   wire:'Motor → M1.',result:'Press A: faster. Press B: slower.',
+   codeTip:'This code has a variable called i. It is the speed box!',
+   quiz:{q:'Press A two times. The wiper is…',opts:['Faster','Slower'],ok:0},challenge:'Show a rain cloud on the screen while it wipes.'}),
+ 16:makeCase('48',{short:'Walking robot',title:'Walking robot',icon:'🤖',ext:['nezha'],
+   hello:'Big build day! A robot that walks with legs.',need:['micro:bit','Nezha board','motor (red)','lots of bricks'],
+   wire:'Motor → M1.',result:'Press A: it walks! Press B: it stops.',
+   quiz:{q:'To stop the robot, press…',opts:['B','A'],ok:0},challenge:'Make it walk backwards. Try speed -100.'}),
+ 17:makeCase('10',{short:'Speed-dial car',title:'Your first car!',icon:'🏎️',ext:['PlanetX','nezha'],
+   hello:'Robots stage! Build a car with two motors.',need:['micro:bit','Nezha board','2 motors','knob (trimpot)','1 wire','2 wheels','bricks'],
+   wire:W('Knob → J1','Motors → M1 and M4'),result:'Turn the knob. Zoom!',
+   quiz:{q:'A car turns left when…',opts:['One wheel is slower','Both wheels stop'],ok:0},challenge:'Make the car spin in a circle.'}),
+ 18:makeCase('11',{short:'Line-following car',title:'Line-following car',icon:'〰️',ext:['PlanetX','nezha'],
+   hello:'The car follows a black line all by itself!',need:['micro:bit','Nezha board','2 motors','line sensor','1 wire','the map','bricks'],
+   wire:W('Line sensor → J1','Motors → M1 and M4'),result:'Put it on the map. It follows the line!',
+   quiz:{q:'The line sensor looks at…',opts:['The floor ⬇','The sky ⬆'],ok:0},challenge:'Make your own track with black tape.'}),
+ 19:makeCase('12',{short:'Wall-avoiding car',title:'Wall-avoiding car',icon:'🧱',ext:['PlanetX','nezha'],
+   hello:'The car sees walls and turns away. Clever!',need:['micro:bit','Nezha board','2 motors','sonar:bit','1 wire','bricks'],
+   wire:W('Sonar → J1','Motors → M1 and M4'),result:'Let it drive. It turns before it hits the wall!',
+   quiz:{q:'Which part are the car’s eyes?',opts:['Sonar 👀','Motor'],ok:0},challenge:'Make it stop instead of turn. Then beep!'}),
+ 20:makeCase('01',{short:'Mechanical shrimp',title:'Mechanical shrimp',icon:'🦐',ext:['PlanetX','nezha'],
+   hello:'The biggest build! A shrimp that walks and waves its claws.',need:['micro:bit','Nezha board','2 motors','servo','sonar:bit','lots of bricks'],
+   wire:W('Sonar → J1','Servo → S1','Motors → M1 and M4'),result:'It walks, waves, and turns away from things!',
+   quiz:{q:'The shrimp uses motors, a servo AND…',opts:['a sonar','a soil sensor'],ok:0},challenge:'Give your shrimp a name. Show it on the screen!'}),
+ 21:{title:'Your own invention',icon:'🏆',steps:[
+   {type:'step',title:'Last day: YOU are the inventor 🏆',html:`<div class="pic" style="font-size:100px">💡🤖</div>`,text:'Today there are no instructions. You make something new.'},
+   {type:'step',title:'1. Pick an idea',html:CHIPS(['🚗 a car that dances','🔔 a door bell','🐊 a snapping crocodile','🎮 a game','🌙 a bedtime light','✨ your own idea']),text:'Or think of your own!'},
+   {type:'step',title:'2. Draw it on paper',html:`<div class="pic" style="font-size:100px">✏️📄</div>`,text:'Draw what it looks like. What moves? What lights up?'},
+   {type:'step',title:'3. Pick your parts',html:CHIPS(['motor','servo','sonar','LED','knob','switch','line sensor','soil sensor']),text:'Which ones does your idea need?'},
+   {type:'step',title:'4. Build it',html:`<div class="pic" style="font-size:100px">🧱</div>`,text:'Use the bricks. Look back at old days for help.'},
+   {type:'step',title:'5. Code it',html:`<div class="pic">${STACK(H('input','on button <span class="pill">A ▾</span> pressed',[B('basic','…your idea…')]))}</div>`,text:'Start with one button. Add more when it works.'},
+   {type:'step',title:'6. Show your family!',html:`<div class="pic" style="font-size:100px">👨‍👩‍👦 👏</div>`,text:'Tell them what it does and how you made it.'},
+   {type:'step',title:'🏆 You finished Robot Academy!',html:`<div class="pic" style="font-size:120px">🏆</div>`,text:'21 days. Coding, circuits, motors and robots. Amazing!'}
+ ]}
+});
