@@ -37,6 +37,9 @@ button{font-family:inherit}
 .lesson{position:fixed;inset:0;background:#fff;display:flex;flex-direction:column;z-index:10}
 .lbar{display:flex;align-items:center;gap:16px;padding:16px 22px}
 .x{background:none;border:0;font-size:34px;color:#aaa;cursor:pointer}
+.spk{background:#ddf4ff;border:3px solid #84d8ff;border-bottom-width:6px;border-radius:14px;font-size:28px;padding:4px 12px;cursor:pointer}
+.spk.mute{background:#fff;border-color:var(--grey)}
+.spk:active{transform:translateY(3px)}
 .prog{flex:1;height:20px;background:var(--grey);border-radius:10px;overflow:hidden}
 .prog div{height:100%;background:var(--green);border-radius:10px;transition:width .3s}
 .card{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px 24px;text-align:center;overflow:auto}
@@ -86,9 +89,9 @@ button{font-family:inherit}
 </head>
 <body>
 <div id="app"></div>
-<script src="cases.js"></script>
-<script src="lessons.js"></script>
-<script src="app.js"></script>
+<script src="cases.js?v=7"></script>
+<script src="lessons.js?v=7"></script>
+<script src="app.js?v=7"></script>
 <script>if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');</script>
 </body>
 </html>
